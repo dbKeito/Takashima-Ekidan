@@ -4514,9 +4514,9 @@ function showSettingsView() {
 function showAPIConfigView() {
   const page = $('#mine-page');
   const currentKey = AI_CONFIG.apiKey || '';
-  const currentModel = AI_CONFIG.model || 'glm-4-flash';
-  const currentFallback = AI_CONFIG.fallbackModel || 'glm-4.7-flash';
-  const currentEndpoint = AI_CONFIG.endpoint || 'https://open.bigmodel.cn/api/paas/v4/chat/completions';
+  const currentModel = AI_CONFIG.model || 'Qwen/Qwen3-8B';
+  const currentFallback = AI_CONFIG.fallbackModel || 'Qwen/Qwen3.5-4B';
+  const currentEndpoint = AI_CONFIG.endpoint || 'https://api.siliconflow.cn/v1/chat/completions';
   page.innerHTML = `
     <div class="rec-head" style="flex-direction:column;align-items:flex-start;gap:var(--sp-2)">
       <button class="rec-back" onclick="showSettingsView()">‹</button>
@@ -4528,33 +4528,32 @@ function showAPIConfigView() {
         <label style="display:block;font-size:var(--fs-sm);color:var(--text-sub);margin-bottom:var(--sp-2)">API Key</label>
         <input type="password" id="api-key-input" class="ly-input" placeholder="your-api-key" value="${currentKey.replace(/"/g, '&quot;')}" style="width:100%;font-size:var(--fs-sm)" />
         <p style="font-size:var(--fs-xs);color:var(--text-faint);margin-top:6px;line-height:1.6">
-          获取方式：访问 <span style="color:var(--gold)">open.bigmodel.cn</span> → API Keys → 创建 Key
+          获取方式：访问 <span style="color:var(--gold)">cloud.siliconflow.cn</span> → 实名认证 → API 密钥 → 新建（sk- 开头）
         </p>
       </div>
       <div style="margin-bottom:var(--sp-4)">
         <label style="display:block;font-size:var(--fs-sm);color:var(--text-sub);margin-bottom:var(--sp-2)">主模型（优先使用）</label>
         <select id="api-model-input" class="ly-input" style="width:100%;font-size:var(--fs-sm)">
-          <option value="glm-4-flash" ${currentModel === 'glm-4-flash' ? 'selected' : ''}>GLM-4-FLASH（免费·推荐）</option>
-          <option value="glm-5.2" ${currentModel === 'glm-5.2' ? 'selected' : ''}>GLM-5.2（高质量）</option>
-          <option value="glm-4" ${currentModel === 'glm-4' ? 'selected' : ''}>GLM-4（平衡）</option>
-          <option value="glm-4.7-flash" ${currentModel === 'glm-4.7-flash' ? 'selected' : ''}>GLM-4.7-FLASH（免费）</option>
-          <option value="glm-4.7-plus" ${currentModel === 'glm-4.7-plus' ? 'selected' : ''}>GLM-4.7-PLUS</option>
+          <option value="Qwen/Qwen3-8B" ${currentModel === 'Qwen/Qwen3-8B' ? 'selected' : ''}>Qwen3-8B（免费·推荐）</option>
+          <option value="Qwen/Qwen3.5-4B" ${currentModel === 'Qwen/Qwen3.5-4B' ? 'selected' : ''}>Qwen3.5-4B（免费）</option>
+          <option value="THUDM/GLM-4-9B-0414" ${currentModel === 'THUDM/GLM-4-9B-0414' ? 'selected' : ''}>GLM-4-9B（免费）</option>
+          <option value="deepseek-ai/DeepSeek-R1-0528-Qwen3-8B" ${currentModel === 'deepseek-ai/DeepSeek-R1-0528-Qwen3-8B' ? 'selected' : ''}>DeepSeek-R1-蒸馏版（免费）</option>
+          <option value="deepseek-ai/DeepSeek-V3" ${currentModel === 'deepseek-ai/DeepSeek-V3' ? 'selected' : ''}>DeepSeek-V3（付费·高质量）</option>
         </select>
       </div>
       <div style="margin-bottom:var(--sp-4)">
         <label style="display:block;font-size:var(--fs-sm);color:var(--text-sub);margin-bottom:var(--sp-2)">备用模型（配额不足时自动切换）</label>
         <select id="api-fallback-input" class="ly-input" style="width:100%;font-size:var(--fs-sm)">
           <option value="" ${!currentFallback ? 'selected' : ''}>不启用自动切换</option>
-          <option value="glm-4.7-flash" ${currentFallback === 'glm-4.7-flash' ? 'selected' : ''}>GLM-4.7-FLASH（免费）</option>
-          <option value="glm-4-flash" ${currentFallback === 'glm-4-flash' ? 'selected' : ''}>GLM-4-FLASH（免费）</option>
-          <option value="glm-4" ${currentFallback === 'glm-4' ? 'selected' : ''}>GLM-4</option>
-          <option value="glm-4.7-plus" ${currentFallback === 'glm-4.7-plus' ? 'selected' : ''}>GLM-4.7-PLUS</option>
+          <option value="Qwen/Qwen3.5-4B" ${currentFallback === 'Qwen/Qwen3.5-4B' ? 'selected' : ''}>Qwen3.5-4B（免费）</option>
+          <option value="THUDM/GLM-4-9B-0414" ${currentFallback === 'THUDM/GLM-4-9B-0414' ? 'selected' : ''}>GLM-4-9B（免费）</option>
+          <option value="Qwen/Qwen3-8B" ${currentFallback === 'Qwen/Qwen3-8B' ? 'selected' : ''}>Qwen3-8B（免费）</option>
         </select>
         <p style="font-size:var(--fs-xs);color:var(--text-faint);margin-top:6px">主模型配额不足（429错误）时，自动切换到备用模型</p>
       </div>
       <div style="margin-bottom:var(--sp-4)">
         <label style="display:block;font-size:var(--fs-sm);color:var(--text-sub);margin-bottom:var(--sp-2)">API 地址</label>
-        <input type="text" id="api-endpoint-input" class="ly-input" placeholder="https://open.bigmodel.cn/api/paas/v4/chat/completions" value="${currentEndpoint}" style="width:100%;font-size:var(--fs-xs)" />
+        <input type="text" id="api-endpoint-input" class="ly-input" placeholder="https://api.siliconflow.cn/v1/chat/completions" value="${currentEndpoint}" style="width:100%;font-size:var(--fs-xs)" />
       </div>
       <button class="btn-main btn--gold-fill" style="width:100%;margin-top:var(--sp-2)" onclick="saveAPIConfigFromForm()">保存配置</button>
       <button class="btn-main btn--ghost-pill" style="width:100%;margin-top:var(--sp-2);font-size:var(--fs-sm)" onclick="testAIDefault()">测试连接</button>
@@ -4566,7 +4565,7 @@ function showAPIConfigView() {
           <strong style="color:var(--text-sub)">说明</strong><br/>
           1. API Key 仅保存在本地浏览器，不上传任何服务器<br/>
           2. 配置后，占卜结果页将自动调用 AI 生成个性化解读<br/>
-          3. 主模型建议选择 GLM-4/GLM-5.2，备用模型建议选择免费的 FLASH 版本<br/>
+          3. 主模型建议选择 Qwen3-8B（免费），备用模型选另一个免费模型<br/>
           4. 如需更换其他兼容 OpenAI 格式的模型，修改 API 地址和模型名即可
         </p>
       </div>
@@ -4580,9 +4579,9 @@ function showAPIConfigView() {
 
 function saveAPIConfigFromForm() {
   const apiKey = document.getElementById('api-key-input')?.value.trim() || '';
-  const model = document.getElementById('api-model-input')?.value.trim() || 'glm-4-flash';
+  const model = document.getElementById('api-model-input')?.value.trim() || 'Qwen/Qwen3-8B';
   const fallbackModel = document.getElementById('api-fallback-input')?.value.trim() || '';
-  const endpoint = document.getElementById('api-endpoint-input')?.value.trim() || 'https://open.bigmodel.cn/api/paas/v4/chat/completions';
+  const endpoint = document.getElementById('api-endpoint-input')?.value.trim() || 'https://api.siliconflow.cn/v1/chat/completions';
   if (!apiKey) {
     toast('请输入 API Key');
     return;
@@ -4594,19 +4593,19 @@ function saveAPIConfigFromForm() {
 
 function clearAIConfig() {
   localStorage.removeItem('yijing_ai_config');
-  AI_CONFIG.apiKey = '8a5296d524764cebadea0478e8df8d02.MF3Dce5QdZUDTI0I';
-  AI_CONFIG.model = 'glm-4-flash';
-  AI_CONFIG.fallbackModel = 'glm-4.7-flash';
-  AI_CONFIG.endpoint = 'https://open.bigmodel.cn/api/paas/v4/chat/completions';
-  toast('已重置为默认配置');
+  AI_CONFIG.apiKey = 'pk-puluydmhxmmtnkggujitvajtijxdpagqsmzpdtmhohhpvxke';
+  AI_CONFIG.model = 'Qwen/Qwen3-8B';
+  AI_CONFIG.fallbackModel = 'Qwen/Qwen3.5-4B';
+  AI_CONFIG.endpoint = 'https://api.siliconflow.cn/v1/chat/completions';
+  toast('已重置为默认配置（硅基流动）');
   showAPIConfigView();
 }
 
 async function testAIDefault() {
   const apiKey = document.getElementById('api-key-input')?.value.trim() || '';
-  const model = document.getElementById('api-model-input')?.value.trim() || 'glm-4-flash';
+  const model = document.getElementById('api-model-input')?.value.trim() || 'Qwen/Qwen3-8B';
   const fallbackModel = document.getElementById('api-fallback-input')?.value.trim() || '';
-  const endpoint = document.getElementById('api-endpoint-input')?.value.trim() || 'https://open.bigmodel.cn/api/paas/v4/chat/completions';
+  const endpoint = document.getElementById('api-endpoint-input')?.value.trim() || 'https://api.siliconflow.cn/v1/chat/completions';
   if (!apiKey) {
     toast('请先输入 API Key');
     return;
@@ -6407,10 +6406,10 @@ function applyCollapseStates() {
  */
 
 const AI_CONFIG = {
-  endpoint: 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
-  apiKey: '8a5296d524764cebadea0478e8df8d02.MF3Dce5QdZUDTI0I',
-  model: 'glm-4-flash',
-  fallbackModel: 'glm-4.7-flash',
+  endpoint: 'https://api.siliconflow.cn/v1/chat/completions',
+  apiKey: 'pk-puluydmhxmmtnkggujitvajtijxdpagqsmzpdtmhohhpvxke', // 内置硅基流动 key，打开即用
+  model: 'Qwen/Qwen3-8B',
+  fallbackModel: 'Qwen/Qwen3.5-4B',
   timeout: 60000,
   systemPrompt: '你是一位精通《易经》和高岛易断的占卜师。请根据用户的问题和卦象，结合高岛吞象的断卦风格，用通俗易懂且富有哲理的语言给出个性化解卦建议。\n\n要求：\n1. 先简要分析卦象整体含义\n2. 结合用户的具体问题进行针对性解读\n3. 参考动爻爻辞和高岛注解给出占断\n4. 给出切实可行的建议\n5. 语气温和但坚定，既有易理深度又接地气\n6. 回复请分段，用中文，控制在400字以内。',
   summarySystemPrompt: '你是一位精通《易经》的占卜师，用户提供了自己的历史占卜记录，请根据这些记录，用温暖且富有哲理的语言，为用户做一个卦象总结和趋势分析。要涵盖：占卜频次、高频卦象及其寓意、整体运势走向、给用户的建议。回复请分段，用中文，控制在400字以内，语气要像一位温和的长者。',
@@ -6422,6 +6421,11 @@ function loadAIConfig() {
   try {
     const saved = JSON.parse(localStorage.getItem('yijing_ai_config') || 'null');
     if (saved) {
+      // 丢弃指向旧智谱接口的过期配置，避免其覆盖硅基流动的新默认值（旧接口预检缺陷会导致 Failed to fetch）
+      if (saved.endpoint && saved.endpoint.includes('bigmodel.cn')) {
+        localStorage.removeItem('yijing_ai_config');
+        return;
+      }
       if (saved.apiKey && saved.apiKey.trim()) AI_CONFIG.apiKey = saved.apiKey;
       else if (saved.apiKey === '') localStorage.removeItem('yijing_ai_config');
       if (saved.endpoint && saved.endpoint.trim()) AI_CONFIG.endpoint = saved.endpoint;
